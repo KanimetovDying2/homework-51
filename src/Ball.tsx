@@ -1,4 +1,4 @@
-import './App.css';
+import './Ball.css';
 
 interface Props {
     number: number;

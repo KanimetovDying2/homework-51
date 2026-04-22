@@ -7,7 +7,7 @@ const App = () => {
     [5, 11, 16, 23, 32]
   );
 
-  const doRandomNum = () => {
+  const generateNumbers = () => {
     const arr: number[] = [];
     const min = 5;
     const max = 36;
@@ -32,10 +32,10 @@ const App = () => {
   };
 
   return (
-    <main id='center'>
-      <button className='counter' onClick={doRandomNum}>NEW RANDOM NUMBERS!</button>
-      {numbers.map((num, index) => (
-        <Ball number={num} key={index} />
+    <main className='center'>
+      <button className='counter' onClick={generateNumbers}>New numbers</button>
+      {numbers.map((num) => (
+        <Ball number={num} key={num} />
       ))}
     </main>
   );
