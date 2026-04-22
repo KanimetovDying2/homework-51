@@ -6,8 +6,26 @@ const App = () => {
   const [numbers, setNumbers] = useState<number[]>(
     [5, 11, 16, 23, 32]
   );
-  
+
   const doRandomNum = () => {
+    const arr: number[] = [];
+    const min = 5;
+    const max = 36;
+    
+    while (arr.length < 5) {
+      const r = Math.floor(Math.random() * (max - min + 1)) + min;
+      let found = false;
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === r) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        arr.push(r);
+      }
+    }
+    setNumbers(arr);
   };
 
   return (
