@@ -15,16 +15,19 @@ const App = () => {
     while (arr.length < 5) {
       const r = Math.floor(Math.random() * (max - min + 1)) + min;
       let found = false;
+
       for (let i = 0; i < arr.length; i++) {
         if (arr[i] === r) {
           found = true;
           break;
         }
       }
+
       if (!found) {
         arr.push(r);
       }
     }
+    arr.sort((a, b) => a - b);
     setNumbers(arr);
   };
 
