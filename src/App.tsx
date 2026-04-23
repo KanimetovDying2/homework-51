@@ -6,29 +6,17 @@ const App = () => {
   const [numbers, setNumbers] = useState<number[]>(
     [5, 11, 16, 23, 32]
   );
-
+  
   const generateNumbers = () => {
-    const arr: number[] = [];
-    const min = 5;
-    const max = 36;
+  const uniqueNumbers = new Set<number>();
+  const min = 5;
+  const max = 36;
     
-    while (arr.length < 5) {
+    while (uniqueNumbers.size < 5) {
       const r = Math.floor(Math.random() * (max - min + 1)) + min;
-      let found = false;
-
-      for (let i = 0; i < arr.length; i++) {
-        if (arr[i] === r) {
-          found = true;
-          break;
-        }
-      }
-
-      if (!found) {
-        arr.push(r);
-      }
+      uniqueNumbers.add(r);
     }
-    arr.sort((a, b) => a - b);
-    setNumbers(arr);
+      setNumbers(Array.from(uniqueNumbers).sort((a, b) => a - b));
   };
 
   return (
