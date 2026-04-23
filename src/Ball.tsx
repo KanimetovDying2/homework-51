@@ -1,15 +1,15 @@
 import './Ball.css';
 
 interface Props {
-    number: number;
+  number: number;
 }
 
 const Ball = ({ number }: Props) => {
-    return (
-        <div className='ball'>
-        {number}
-        </div>
-    );
+  return (
+    <div className='ball'>
+      {number}
+    </div>
+  );
 };
 
 export default Ball
